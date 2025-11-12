@@ -1,0 +1,60 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import Card from "../components/Card.astro";
+
+const quoteEndpoint = "https://dummyjson.com/quotes";
+
+const quoteRequest = await fetch(quoteEndpoint);
+const quoteData = await quoteRequest.json();
+
+const postEndpoint = "https://dummyjson.com/posts";
+
+const postRequest = await fetch(postEndpoint);
+const postData = await postRequest.json();
+
+const dogEndpoint = "https://dog.ceo/api/breed/springer/images";
+
+const dogRequest = await fetch(dogEndpoint);
+const dogData = await dogRequest.json();
+
+console.log("dogData", dogData.message);
+---
+
+<PageLayout title="Sjette Eksempel">
+  <header>
+    <h1>Quote by {quoteData.quotes[0].author}</h1>
+    <p>
+      {quoteData.quotes[0].quote}
+    </p>
+  </header>
+  <section>
+    <h2>{quoteData.quotes[1].author} says</h2>
+    <p>
+      {quoteData.quotes[1].quote}
+    </p>
+    <p>
+      {quoteData.quotes[2].quote}
+    </p>
+  </section>
+
+  <section>
+    <h2>Kort sektion</h2>
+    <div class="grid_3_1f">
+      {
+        postData.posts.map((post, i) => {
+          return (
+            <Card
+              img={dogData.message[i]}
+              tag={post.tags[0]}
+              text={post.title}
+            />
+          );
+        })
+      }
+
+      <!-- 
+      
+      -->
+    </div>
+  </section>
+</PageLayout>
