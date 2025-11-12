@@ -42,19 +42,9 @@ console.log("dogData", dogData.message);
     <div class="grid_3_1f">
       {
         postData.posts.map((post, i) => {
-          return (
-            <Card
-              img={dogData.message[i]}
-              tag={post.tags[0]}
-              text={post.title}
-            />
-          );
+          return <Card img={dogData.message[i]} tag={post.tags[0]} text={post.title} />;
         })
       }
-
-      <!-- 
-      
-      -->
     </div>
   </section>
 </PageLayout>
